@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Nutrition Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>🥗 NutriPlan</h2>
+        <ul>
+            <li onclick="showSection('dashboard', this)" class="active">🏠 Dashboard</li>
+            <li onclick="showSection('meals', this)">🍽 Meals</li>
+            <li onclick="showSection('bmi', this)">⚖ BMI</li>
+            <li onclick="logout()">🚪 Logout</li>
+        </ul>
+    </div>
+
+    <!-- Main -->
+    <div class="main">
+
+        <div class="topbar">
+            <h1>Dashboard</h1>
+            <button onclick="clearData()" class="reset-btn">Reset</button>
+        </div>
+
+        <!-- DASHBOARD -->
+        <div id="dashboardSection">
+
+            <div class="cards">
+                <div class="card highlight">
+                    <h3>Total Calories</h3>
+                    <p id="totalCalories">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Total Meals</h3>
+                    <p id="mealCount">0</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Analytics Overview</h2>
+
+                <div class="charts-container">
+
+                    <div class="chart-box">
+                        <h4>Calories</h4>
+                        <canvas id="barChartCanvas"></canvas>
+                    </div>
+
+                    <div class="chart-box">
+                        <h4>Distribution</h4>
+                        <canvas id="pieChartCanvas"></canvas>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- MEALS -->
+        <div id="mealsSection" style="display:none;">
+            <div class="section">
+                <h2>Add Meal</h2>
+
+                <input type="text" id="mealName" placeholder="Meal Name">
+                <input type="number" id="caloriesInput" placeholder="Calories">
+
+                <select id="mealType">
+                    <option>Breakfast</option>
+                    <option>Lunch</option>
+                    <option>Dinner</option>
+                </select>
+
+                <button onclick="addMeal()">Add Meal</button>
+            </div>
+
+            <div class="section">
+                <h2>Meal List</h2>
+                <ul id="mealList"></ul>
+            </div>
+        </div>
+
+        <!-- BMI -->
+        <div id="bmiSection" style="display:none;">
+            <div class="section">
+                <h2>BMI Calculator</h2>
+
+                <input type="number" id="weight" placeholder="Weight">
+                <input type="number" id="height" placeholder="Height">
+
+                <button onclick="calculateBMI()">Calculate BMI</button>
+                <h3 id="bmiResult"></h3>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
